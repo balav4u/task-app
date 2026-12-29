@@ -1,0 +1,10 @@
+/* Component styles: these only affect the task-card, never the rest of the app */
+:host {
+  display: block;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #cbccce;
+}
+    

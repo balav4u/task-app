@@ -1,0 +1,43 @@
+<div class="min-h-screen bg-slate-50 text-slate-800">
+  <nav class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-2xl items-center gap-6 px-4 py-4">
+      <span class="text-lg font-bold text-indigo-600">TaskBoard</span>
+
+      <!-- routerLink = a link that changes the page WITHOUT reloading the browser -->
+      <!-- routerLinkActive adds the classes when this link matches the current URL -->
+      <a
+        routerLink="/tasks"
+        routerLinkActive="text-indigo-600 font-semibold"
+        class="text-slate-600 hover:text-indigo-600"
+      >
+        Tasks
+      </a>
+      <a
+        routerLink="/add"
+        routerLinkActive="text-indigo-600 font-semibold"
+        class="text-slate-600 hover:text-indigo-600"
+      >
+        Add
+      </a>
+      <a
+        routerLink="/people"
+        routerLinkActive="text-indigo-600 font-semibold"
+        class="text-slate-600 hover:text-indigo-600"
+      >
+        People
+      </a>
+      <a
+        routerLink="/lab"
+        routerLinkActive="text-indigo-600 font-semibold"
+        class="ml-auto text-sm text-slate-500 hover:text-indigo-600"
+      >
+        Level 2 lab
+      </a>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-2xl px-4 py-8">
+    <!-- router-outlet: the page for the current URL appears right here -->
+    <router-outlet />
+  </main>
+</div>

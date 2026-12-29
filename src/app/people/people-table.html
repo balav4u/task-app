@@ -1,0 +1,120 @@
+<div class="space-y-6">
+  <app-panel>
+    <h2 panel-title class="text-lg font-semibold">People (Signal Forms)</h2>
+    <button
+      panel-actions
+      type="button"
+      class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+      (click)="addRow()"
+    >
+      + Add
+    </button>
+
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-slate-200 text-slate-500">
+        <tr>
+          <th class="py-2 pr-3 font-medium">Name</th>
+          <th class="py-2 pr-3 font-medium">Department</th>
+          <th class="py-2 pr-3 font-medium">Gender</th>
+          <th class="py-2 text-right font-medium">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- form.people is a list of "field" objects, one per row. @for repeats the row. -->
+        <!-- track person: use the row's field object itself to tell rows apart (do NOT read its value here) -->
+        @for (person of form.people; track person) {
+          <tr class="border-b border-slate-100 align-top">
+            <!-- TEXT BOX: [formField] connects the input to this field. No (input) or ngModel needed. -->
+            <td class="py-3 pr-3">
+              <input
+                type="text"
+                placeholder="Full name"
+                class="w-full rounded-md border px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                [class]="
+                  person.name().touched() && person.name().invalid()
+                    ? 'border-red-400'
+                    : 'border-slate-300'
+                "
+                [formField]="person.name"
+              />
+              @if (person.name().touched() && person.name().invalid()) {
+                <p class="mt-1 text-xs text-red-600">{{ person.name().errors()[0].message }}</p>
+              }
+            </td>
+
+            <!-- DROPDOWN -->
+            <td class="py-3 pr-3">
+              <select
+                class="w-full rounded-md border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                [formField]="person.department"
+              >
+                <option value="">Select...</option>
+                @for (d of departments; track d) {
+                  <option [value]="d">{{ d }}</option>
+                }
+              </select>
+            </td>
+
+            <!-- OPTION (RADIO) BUTTONS: all three share the same field; value says which one this is -->
+            <td class="py-3 pr-3">
+              <div class="flex gap-3">
+                @for (g of genders; track g) {
+                  <label class="flex items-center gap-1">
+                    <input
+                      type="radio"
+                      class="accent-indigo-600"
+                      [value]="g"
+                      [formField]="person.gender"
+                    />
+                    {{ g }}
+                  </label>
+                }
+              </div>
+            </td>
+
+            <!-- ACTION -->
+            <td class="py-3 text-right">
+              <button
+                type="button"
+                class="rounded-md px-2 py-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                (click)="deleteRow(person().value().id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="py-8 text-center text-slate-500">
+              No rows yet. Click <b>+ Add</b>.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="mt-4 flex items-center gap-3">
+      <!-- form() gives the WHOLE form's state too: valid / invalid -->
+      <button
+        type="button"
+        class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+        [disabled]="form().invalid() || model().people.length === 0"
+        (click)="save()"
+      >
+        Save all
+      </button>
+      @if (form().invalid() && model().people.length > 0) {
+        <span class="text-sm text-amber-600">Fill every field in every row to save.</span>
+      }
+      @if (saved()) {
+        <span class="text-sm text-emerald-600">Saved! (see the console)</span>
+      }
+    </div>
+  </app-panel>
+
+  <!-- The model is just a signal, so we can print it live. Type in the table and watch it change. -->
+  <app-panel>
+    <h2 panel-title class="text-lg font-semibold">The model (live)</h2>
+    <pre class="overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">{{ model() | json }}</pre>
+  </app-panel>
+</div>

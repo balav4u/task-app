@@ -1,0 +1,31 @@
+<div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+  <!-- [checked] = property binding (data -> screen). (change) = event binding (screen -> code) -->
+  <input
+    type="checkbox"
+    class="h-5 w-5 cursor-pointer accent-indigo-600"
+    [checked]="task().done"
+    (change)="toggled.emit(task().id)"
+  />
+
+  <a
+    [routerLink]="['/tasks', task().id]"
+    class="flex-1 first-letter:uppercase hover:text-indigo-600"
+    [class.done]="task().done"
+  >
+    {{ task().title }}
+  </a>
+
+  @if (task().done) {
+    <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700"
+      >Done</span
+    >
+  }
+
+  <button
+    type="button"
+    class="rounded-md px-2 py-1 text-sm text-slate-400 hover:bg-red-50 hover:text-red-600"
+    (click)="removed.emit(task().id)"
+  >
+    Delete
+  </button>
+</div>

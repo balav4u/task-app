@@ -1,0 +1,23 @@
+<app-panel>
+  <h2 panel-title class="text-lg font-semibold">Task #{{ id() }}</h2>
+  <a panel-actions routerLink="/tasks" class="text-sm text-indigo-600 hover:underline">&larr; Back to list</a>
+
+  @if (todo.isLoading()) {
+    <p class="text-slate-500">Loading details...</p>
+  } @else if (todo.error()) {
+    <p class="rounded-lg bg-amber-50 p-4 text-amber-800">
+      The server does not know this task (tasks you add here only live in the app).
+    </p>
+  } @else if (todo.value(); as t) {
+    <dl class="space-y-2">
+      <div>
+        <dt class="text-sm text-slate-500">Title</dt>
+        <dd class="font-medium first-letter:uppercase">{{ t.title }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-500">Status</dt>
+        <dd>{{ t.completed ? 'Done' : 'Not done yet' }}</dd>
+      </div>
+    </dl>
+  }
+</app-panel>

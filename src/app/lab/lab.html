@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <app-panel>
+    <h2 panel-title class="text-lg font-semibold">Signals</h2>
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700"
+        (click)="count.set(count() + 1)"
+      >
+        Add 1
+      </button>
+      <p>count = <b>{{ count() }}</b>, double = <b>{{ double() }}</b></p>
+    </div>
+    <p class="mt-2 text-sm text-slate-500">Open the console: the effect logs every change.</p>
+  </app-panel>
+
+  <app-panel>
+    <h2 panel-title class="text-lg font-semibold">RxJS: search as you type</h2>
+    <input
+      type="text"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+      placeholder="Type 2+ letters, e.g. 'et'"
+      (input)="search($any($event.target).value)"
+    />
+    <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+      @for (r of results(); track r) {
+        <li>{{ r }}</li>
+      }
+    </ul>
+  </app-panel>
+
+  <app-panel>
+    <h2 panel-title class="text-lg font-semibold">Subject: announce an event</h2>
+    <button
+      type="button"
+      class="rounded-lg bg-slate-800 px-4 py-2 text-white hover:bg-slate-900"
+      (click)="announce()"
+    >
+      Announce
+    </button>
+    <p class="mt-2 text-sm text-slate-500">Announcements so far: {{ clickCount() }}</p>
+  </app-panel>
+
+  <div class="h-40 rounded-lg border border-dashed border-slate-300 p-4 text-sm text-slate-400">
+    Scroll down - something loads when it comes into view.
+  </div>
+
+  <!-- @defer: do not load this part until it is needed (here: when visible on screen) -->
+  @defer (on viewport) {
+    <app-tips />
+  } @placeholder {
+    <div class="h-20 rounded-lg bg-slate-100"></div>
+  } @loading {
+    <p class="text-slate-500">Loading...</p>
+  }
+</div>

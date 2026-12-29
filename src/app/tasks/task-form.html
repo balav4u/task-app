@@ -1,0 +1,29 @@
+<app-panel>
+  <h2 panel-title class="text-lg font-semibold">Add a task</h2>
+
+  <form (ngSubmit)="save()" class="space-y-4">
+    <label class="block text-sm font-medium text-slate-700" for="title">What needs doing?</label>
+
+    <!-- [(ngModel)] = two-way binding: typing updates the signal, changing the signal updates the box -->
+    <input
+      id="title"
+      name="title"
+      type="text"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+      placeholder="e.g. Learn Angular signals"
+      [(ngModel)]="title"
+    />
+
+    @if (title().length > 0 && !canSave()) {
+      <p class="text-sm text-amber-600">Please type at least 3 letters.</p>
+    }
+
+    <button
+      type="submit"
+      class="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+      [disabled]="!canSave()"
+    >
+      Save task
+    </button>
+  </form>
+</app-panel>
